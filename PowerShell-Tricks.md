@@ -12,6 +12,10 @@ You'll see the results come back as table-formatted .NET objects. Using the '|' 
 
     (Get-Todo) | where {$_.Projects.Count -eq 0} 
 
+You can bascially pipe the Tasks into any PowerShell cmdlet; for example, to sort them alphabetically by the body of the task, you can
+
+    (Get-Todo) | sort -property Body
+
 You can also pipe 'Get-Todo' into a WPF-based grid view:
 
     (Get-Todo) | Out-GridView
