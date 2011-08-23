@@ -16,6 +16,10 @@ You can bascially pipe the Tasks into any PowerShell cmdlet; for example, to sor
 
     (Get-Todo) | sort -property Body
 
+Or you can get all of the tasks with item numbers between 40 and 52:
+
+    (Get-Todo) | where {($_.ItemNumber -lt 52) -and ($_.ItemNumber -gt 40)}
+
 You can also pipe 'Get-Todo' into a WPF-based grid view:
 
     (Get-Todo) | Out-GridView
