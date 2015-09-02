@@ -20,6 +20,10 @@ Or you can get all of the tasks with item numbers between 40 and 52:
 
     todo | where {($_.ItemNumber -lt 52) -and ($_.ItemNumber -gt 40)}
 
+Or count how many of your tasks have a particular context:
+
+    (todo | ? { $_.Contexts -contains '@home' } | measure).Count
+
 You can also pipe them into a WPF-based grid view:
 
     todo | Out-GridView
